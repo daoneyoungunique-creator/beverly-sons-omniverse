@@ -1,7 +1,7 @@
 // CAAVE Daily Coloring Book Engine — pure draft-planning logic.
 // No image generation, publishing, minting or checkout side effects.
 export const SUPREME_MATH = Object.freeze(["CIPHER","KNOWLEDGE","WISDOM","UNDERSTANDING","CULTURE","POWER","EQUALITY","GOD","BUILD","BORN"]);
-export const PAGES_PER_BOOK = 12;
+export const PAGES_PER_BOOK = 34;
 export function digitRoot(n) {
   if (!Number.isSafeInteger(n) || n < 1) throw new RangeError("Number must be a positive safe integer");
   let digits = String(n).split("").map(Number);
@@ -28,9 +28,9 @@ export function createDailyColoringDraft(n, {character="CAAVE Guardian", series=
     approved:false,
     artworkReady:false,
     published:false,
-    artPrompt:`Original printable coloring-book line art for ${series}, sequential number ${n}, Book ${location.bookNumber}, page ${location.pageNumber} of 12. Feature ${character} wearing BEVERLY & SONS × CAAVE × UNITED CONDITIONING apparel, exploring the theme ${math.word}. Bold clean black outlines on pure white, open spaces to color, expressive kid-friendly action, consistent character design, no gradients, no gray fills, no photographic texture, no watermark. Print-ready portrait composition with safe margins. Include one clear outlined numeral ${n} as a coloring element. Create original art, not a copy of third-party artwork.`,
-    lessonPrompt:`Teach number ${n} as ${math.digits.join(" + ")} = ${math.root} (${math.word}); give one age-appropriate action, one affirmation, and a guardian story moment.`,
-    assetRequirements:{colorMode:"black-and-white",pageCountPerBook:PAGES_PER_BOOK,doubleSided:true,bleed:"set at layout stage",output:"digital PDF"},
+    artPrompt:`Original printable coloring-book line art for ${series}, sequential number ${n}, Book ${location.bookNumber}, page ${location.pageNumber} of ${PAGES_PER_BOOK}. Feature ${character} wearing BEVERLY & SONS × CAAVE × UNITED CONDITIONING apparel, exploring the theme ${math.word}. Bold clean black outlines on pure white, open spaces to color, expressive kid-friendly action, consistent character design, no gradients, no gray fills, no photographic texture, no watermark. Print-ready portrait composition with safe margins. Include one clear outlined numeral ${n} as a coloring element. Create original art, not a copy of third-party artwork.`,
+    lessonPrompt:`Teach number ${n} as ${math.digits.join(" + ")} → ${math.root} (${math.word}); give one age-appropriate action, one affirmation, and a guardian story moment.`,
+    assetRequirements:{colorMode:"black-and-white",pageCountPerBook:PAGES_PER_BOOK,doubleSided:false,bleed:"set at layout stage",output:"digital PDF"},
     nextActions:["generate original line art","check character consistency and print legibility","place into numbered book layout","review and approve","export digital PDF"]
   };
 }
